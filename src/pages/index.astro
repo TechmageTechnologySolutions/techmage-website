@@ -9,6 +9,7 @@ const icons = {
   chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
   code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
   cap: '<path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5M22 9.5V15"/>',
+  cube: '<path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/>',
   compass: '<circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
   wa: '<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3l-4.5 1.5Z"/><path d="M9 9.2c.3 2.4 2.4 4.5 4.8 4.8l1-1.1 1.7.8c-.2 1-1.1 1.8-2.2 1.8A6.6 6.6 0 0 1 7.6 8.9c0-1.1.8-2 1.8-2.2l.8 1.7L9 9.2Z"/>',
   phone: '<path d="M5 3.5h3.5l1.5 4.5-2.25 1.5a11 11 0 0 0 5.25 5.25L14.5 12.5l4.5 1.5V17.5A2 2 0 0 1 17 19.5 15.5 15.5 0 0 1 3 5.5a2 2 0 0 1 2-2Z"/>',
@@ -35,12 +36,23 @@ const services = [
   {
     icon: 'code',
     title: 'Software Development',
-    lead: 'Modern, scalable applications on current stacks, built for performance on every device.',
+    lead: 'Web, mobile and enterprise applications on modern stacks, built for performance on every device.',
     points: [
+      'Android and iOS mobile apps',
       'High-performance web platforms',
       'Custom enterprise software',
       'APIs, cloud back-ends and device dashboards',
-      'Responsive, accessible interfaces',
+    ],
+  },
+  {
+    icon: 'cube',
+    title: '3D Design & Printing',
+    lead: 'From CAD model to physical part — validated in simulation before it is printed.',
+    points: [
+      '3D CAD modelling and product design',
+      'Simulation and design validation',
+      'Custom enclosures for electronics',
+      'Rapid prototyping with 3D printing',
     ],
   },
   {
@@ -68,10 +80,10 @@ const services = [
 ] as const;
 
 const layers = [
-  { tag: 'L1', name: 'Hardware', desc: 'Schematics, multi-layer PCBs, component selection, bring-up.' },
+  { tag: 'L1', name: 'Hardware', desc: 'Schematics, multi-layer PCBs, 3D-printed enclosures, bring-up.' },
   { tag: 'L2', name: 'Firmware', desc: 'Bare-metal, RTOS and embedded Linux on the metal.' },
   { tag: 'L3', name: 'Connectivity', desc: 'Wireless links, protocols and secure networking.' },
-  { tag: 'L4', name: 'Cloud & Apps', desc: 'Back-ends, dashboards and the apps people actually use.' },
+  { tag: 'L4', name: 'Cloud & Apps', desc: 'Back-ends, dashboards, and the web and mobile apps people use.' },
 ];
 
 const steps = [
@@ -90,11 +102,11 @@ const steps = [
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Hardware · Firmware · Software</p>
+          <p class="eyebrow">Hardware · Software · 3D Prototyping</p>
           <h1>Where hardware and software <span class="grad">work as one.</span></h1>
           <p class="lede">
-            {site.name} engineers embedded systems, IoT products and modern software — from multi-layer PCB
-            layout to the cloud dashboard. One team, the whole stack.
+            {site.name} engineers embedded systems, IoT products, web and mobile apps, and 3D-printed
+            prototypes — from the PCB and its enclosure to the app in your pocket. One team, the whole stack.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href={site.whatsapp} rel="noopener" target="_blank">
@@ -114,7 +126,7 @@ const steps = [
       <div class="wrap">
         <header class="sec-head">
           <p class="eyebrow">Services</p>
-          <h2>Four disciplines. One engineering mindset.</h2>
+          <h2>Five disciplines. One engineering mindset.</h2>
         </header>
 
         <ul class="services">
@@ -300,7 +312,7 @@ const steps = [
   /* Services */
   .services {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
   .card {
@@ -385,9 +397,6 @@ const steps = [
     background: var(--brand);
   }
   @media (max-width: 960px) {
-    .services {
-      grid-template-columns: 1fr 1fr;
-    }
     .card.wide {
       grid-template-columns: auto 1fr;
     }

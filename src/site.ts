@@ -5,7 +5,7 @@ export const site = {
   url: 'https://techmage.in',
   tagline: 'Where technology meets imagination.',
   description:
-    'TechMage Solutions engineers embedded systems, IoT products and modern software — from multi-layer PCB design and firmware to web platforms and cloud dashboards.',
+    'TechMage Solutions engineers embedded systems, IoT products, web and mobile apps, and 3D-printed prototypes — from PCB design and firmware to CAD modelling, simulation and cloud dashboards.',
   phone: '+91 854 739 1306',
   phoneHref: 'tel:+918547391306',
   whatsapp: 'https://wa.me/918547391306',
