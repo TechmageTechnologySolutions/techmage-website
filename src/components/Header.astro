@@ -1,0 +1,80 @@
+---
+import { site } from '../site';
+const links = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#approach', label: 'Approach' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header class="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name} — home`}>
+      <img src="/logo.webp" alt="" width="36" height="29" decoding="async" fetchpriority="high" />
+      <span>Tech<b>Mage</b></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn-primary cta" href={site.whatsapp} rel="noopener" target="_blank">Start a project</a>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 4.25rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    font: 500 1.25rem/1 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .brand b {
+    font-weight: 700;
+  }
+  nav {
+    margin-left: auto;
+  }
+  nav ul {
+    display: flex;
+    gap: 2rem;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  nav a:hover {
+    color: var(--ink);
+  }
+  .cta {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 720px) {
+    nav {
+      display: none;
+    }
+    .cta {
+      margin-left: auto;
+    }
+  }
+</style>

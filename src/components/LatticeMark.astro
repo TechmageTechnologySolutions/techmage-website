@@ -1,0 +1,115 @@
+---
+// Decorative hero graphic: the TechMage mark, extended into a circuit lattice.
+// Rendered to static SVG at build time — no runtime JS.
+const COLS = 7;
+const ROWS = 6;
+const STEP = 105;
+const SIZE = 72;
+const OFF = { c: 1, r: 1 }; // where the logo sits in the lattice
+
+// The logo, in its own lattice coordinates
+const logo = [
+  [2, 0], [1, 1], [3, 1], [0, 2], [2, 2], [4, 2], [1, 3], [3, 3],
+].map(([c, r]) => [c + OFF.c, r + OFF.r]);
+const key = (c: number, r: number) => `${c},${r}`;
+const logoSet = new Set(logo.map(([c, r]) => key(c, r)));
+
+const center = (c: number, r: number) => [c * STEP + SIZE / 2, r * STEP + SIZE / 2];
+const at = (c: number, r: number) => center(c + OFF.c, r + OFF.r);
+
+// Logo traces: D→B→A and B→E→H
+const traces = [
+  [at(0, 2), at(1, 1), at(2, 0)],
+  [at(1, 1), at(2, 2), at(3, 3)],
+].map((pts) => pts.map((p) => p.join(',')).join(' '));
+
+// Deterministic sprinkle of "lit" ghost cells
+const lit = new Set(['0,0', '6,1', '5,5', '0,4', '6,4', '4,0']);
+
+const cells: { x: number; y: number; kind: 'logo' | 'lit' | 'ghost'; delay: number }[] = [];
+for (let r = 0; r < ROWS; r++) {
+  for (let c = 0; c < COLS; c++) {
+    const k = key(c, r);
+    cells.push({
+      x: c * STEP,
+      y: r * STEP,
+      kind: logoSet.has(k) ? 'logo' : lit.has(k) ? 'lit' : 'ghost',
+      delay: ((c * 7 + r * 13) % 11) * 0.45,
+    });
+  }
+}
+const W = (COLS - 1) * STEP + SIZE;
+const H = (ROWS - 1) * STEP + SIZE;
+---
+
+<svg class="mark" viewBox={`-8 -8 ${W + 16} ${H + 16}`} aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="tm-g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#66b597" />
+      <stop offset="1" stop-color="#8ac057" />
+    </linearGradient>
+  </defs>
+
+  <g class="traces" stroke="url(#tm-g)" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    {traces.map((p) => <polyline points={p} />)}
+  </g>
+  <g class="pulses" fill="none" stroke-width="5" stroke-linecap="round">
+    {traces.map((p, i) => <polyline points={p} pathLength="100" style={`animation-delay:${i * 1.6}s`} />)}
+  </g>
+
+  {
+    cells.map(({ x, y, kind, delay }) => (
+      <rect
+        class={kind}
+        x={x}
+        y={y}
+        width={SIZE}
+        height={SIZE}
+        rx="3"
+        style={kind === 'lit' ? `animation-delay:${delay}s` : undefined}
+      />
+    ))
+  }
+</svg>
+
+<style>
+  .mark {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .logo {
+    fill: url(#tm-g);
+  }
+  .ghost {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .lit {
+    fill: url(#tm-g);
+    opacity: 0.12;
+    animation: blink 6s ease-in-out infinite;
+  }
+  .pulses polyline {
+    stroke: #fff;
+    stroke-dasharray: 8 92;
+    stroke-dashoffset: 100;
+    opacity: 0.9;
+    animation: run 3.2s linear infinite;
+  }
+  @keyframes run {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 0.1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+</style>

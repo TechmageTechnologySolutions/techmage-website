@@ -1,0 +1,47 @@
+---
+import { site } from '../site';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/">
+      <img src="/logo.webp" alt="" width="28" height="22" loading="lazy" decoding="async" />
+      <span>{site.name}</span>
+    </a>
+    <p class="tag">{site.tagline}</p>
+    <p class="copy">© {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 2.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-3);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--ink);
+    font: 600 1rem/1 var(--font-display);
+  }
+  .copy {
+    margin-left: auto;
+  }
+  @media (max-width: 640px) {
+    .copy {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>
