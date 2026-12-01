@@ -12,4 +12,6 @@ export const site = {
   // Optional — leave empty to hide from the page.
   email: '',
   instagram: '',
+  // Google Analytics 4 Measurement ID, e.g. 'G-XXXXXXXXXX'. Leave empty to disable tracking.
+  gaId: 'G-7BY2KR5M49',
 };
